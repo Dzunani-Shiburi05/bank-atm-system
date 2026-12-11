@@ -1,0 +1,39 @@
+
+public class Account {
+
+    private int accountNumber;
+    private String holderName;
+    private String pin;
+    private double balance;
+
+    public Account(int accountNumber, String holderName, String pin, double initialBalance) {
+        this.accountNumber = accountNumber;
+        this.holderName = holderName;
+        this.pin = pin;
+        this.balance = initialBalance;
+    }
+
+    public int getAccountNumber() {
+        return accountNumber;
+    }
+
+    public String getHolderName() {
+        return holderName;
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+
+    public boolean isPinCorrect(String enteredPin) {
+        return enteredPin != null && this.pin.equals(enteredPin);
+    }
+
+    public void deposit(double amount) {
+        if (amount <= 0) {
+            throw new IllegalArgumentException("Invalid deposit amount.");
+        }
+
+        balance += amount;
+    }
+}
