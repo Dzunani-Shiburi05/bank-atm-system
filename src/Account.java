@@ -36,4 +36,17 @@ public class Account {
 
         balance += amount;
     }
+
+    public void withdraw(double amount) {
+
+        if (amount <= 0) {
+            throw new IllegalArgumentException("Amount must be greater than zero.");
+        }
+
+        if (amount > balance) {
+            throw new IllegalArgumentException("Insufficient funds.");
+        }
+
+        balance -= amount;
+    }
 }
