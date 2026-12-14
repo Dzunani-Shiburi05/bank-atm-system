@@ -4,7 +4,7 @@ public class Main {
 
 
         Account account = new Account(12345, "John", "0123", 1000.00);
-
+        System.out.println(account);
 
         account.deposit(500.00);
         System.out.println("Current balance: " + account.getBalance());
@@ -15,13 +15,24 @@ public class Main {
 
 
 
-
         try {
-            account.deposit(-50);
-            System.out.println(account);
-        }catch (IllegalArgumentException e) {
+            account.withdraw(2000.00);
+
+        } catch (InsufficientFundsException e) {
             System.out.println("Error: " + e.getMessage());
         }
+
+        try {
+            account.withdraw(-100);
+
+        } catch (InsufficientFundsException e) {
+            System.out.println("Error: " + e.getMessage());
+
+        } catch (IllegalArgumentException e) {
+            System.out.println("Invalid amount: " + e.getMessage());
+        }
+
+        System.out.println("Balance is " + account.getBalance());
         System.out.println("Still running");
 
     }

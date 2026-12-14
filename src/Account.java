@@ -13,6 +13,12 @@ public class Account {
         this.balance = initialBalance;
     }
 
+
+    @Override
+    public String toString() {
+        return "Account Number: " + accountNumber + "," + "Holder Name: "  + holderName + "," + "Balance " + balance;
+    }
+
     public int getAccountNumber() {
         return accountNumber;
     }
@@ -37,16 +43,18 @@ public class Account {
         balance += amount;
     }
 
-    public void withdraw(double amount) {
+    public void withdraw(double amount) throws InsufficientFundsException{
 
         if (amount <= 0) {
             throw new IllegalArgumentException("Amount must be greater than zero.");
         }
 
         if (amount > balance) {
-            throw new IllegalArgumentException("Insufficient funds.");
+            throw new InsufficientFundsException("Insufficient funds.");
         }
 
         balance -= amount;
     }
+
+
 }
