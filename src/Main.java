@@ -1,5 +1,4 @@
-
-public class Main {
+    public class Main {
     public static void main(String[] args) {
 
 
@@ -12,7 +11,6 @@ public class Main {
 
         System.out.println("Correct PIN: " + account.isPinCorrect("0123"));
         System.out.println("Wrong PIN: " + account.isPinCorrect("1550"));
-
 
 
         try {
@@ -34,6 +32,19 @@ public class Main {
 
         System.out.println("Balance is " + account.getBalance());
         System.out.println("Still running");
+
+        SavingsAccount savingsAccount = new SavingsAccount( 12345,"John", "0123", 0, 0.05);
+        savingsAccount.addInterest();
+
+        SavingsAccount normal = new SavingsAccount(1001, "Thandi", "1111", 1000, 0.05);
+        normal.addInterest();
+        System.out.println(normal);
+
+        System.out.println(savingsAccount);
+
+
+
+
 
     }
 }

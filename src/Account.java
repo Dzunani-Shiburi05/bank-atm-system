@@ -14,10 +14,15 @@ public class Account {
     }
 
 
+
+
     @Override
     public String toString() {
-        return "Account Number: " + accountNumber + "," + "Holder Name: "  + holderName + "," + "Balance " + balance;
+        return "Account Number: " + accountNumber
+                + ", Holder: " + holderName
+                + ", Balance: " + balance;
     }
+
 
     public int getAccountNumber() {
         return accountNumber;
@@ -55,6 +60,7 @@ public class Account {
 
         balance -= amount;
     }
+
 
 
 }
