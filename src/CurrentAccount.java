@@ -1,17 +1,15 @@
-
 public class CurrentAccount extends Account {
-
-    @Override
-    public String getAccountType(){
-        return "Current";
-
-
-    }
 
     private double overdraftLimit;
 
+    @Override
+    public String getAccountType() {
+        return "Current";
+    }
+
     public CurrentAccount(int accountNumber, String holderName,
-                          String pin, double initialBalance, double overdraftLimit) {
+                          String pin, double initialBalance,
+                          double overdraftLimit) {
 
         super(accountNumber, holderName, pin, initialBalance);
         this.overdraftLimit = overdraftLimit;
