@@ -3,6 +3,9 @@ import java.time.format.DateTimeFormatter;
 
 public class Transaction {
 
+    private static final DateTimeFormatter FORMATTER =
+            DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+
     private final TransactionType type;
     private final double amount;
     private final double balanceAfterTransaction;
@@ -20,13 +23,10 @@ public class Transaction {
     @Override
     public String toString() {
 
-        DateTimeFormatter formatter =
-                DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
-
-        return "Type of Transaction: " + type
-                + ", Amount: " + amount
-                + ", Balance: " + balanceAfterTransaction
-                + ", Timestamp: " + timestamp.format(formatter);
+        return type
+                + " | " + String.format("R%.2f", amount)
+                + " | Balance: " + String.format("R%.2f", balanceAfterTransaction)
+                + " | " + timestamp.format(FORMATTER);
     }
 
     public TransactionType getType() {

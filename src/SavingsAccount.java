@@ -1,18 +1,24 @@
 public class SavingsAccount extends Account {
 
-    private double interestRate;
-
-    @Override
-    public String getAccountType() {
-        return "Savings";
-    }
+    private final double interestRate;
 
     public SavingsAccount(int accountNumber, String holderName,
                           String pin, double initialBalance,
                           double interestRate) {
 
         super(accountNumber, holderName, pin, initialBalance);
+
+        if (interestRate < 0 || Double.isNaN(interestRate)
+                || Double.isInfinite(interestRate)) {
+            throw new IllegalArgumentException("Invalid interest rate.");
+        }
+
         this.interestRate = interestRate;
+    }
+
+    @Override
+    public String getAccountType() {
+        return "Savings";
     }
 
     public void addInterest() {

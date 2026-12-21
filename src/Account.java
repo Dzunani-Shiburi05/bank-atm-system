@@ -4,10 +4,8 @@ import java.util.List;
 
 public abstract class Account {
 
-    public abstract String getAccountType();
-
-    private int accountNumber;
-    private String holderName;
+    private final int accountNumber;
+    private final String holderName;
     private String pin;
     private double balance;
 
@@ -16,18 +14,35 @@ public abstract class Account {
     public Account(int accountNumber, String holderName,
                    String pin, double initialBalance) {
 
+        if (!isValidPin(pin)) {
+            throw new IllegalArgumentException("PIN must contain exactly 4 digits.");
+        }
+
+        validateInitialBalance(initialBalance);
+
         this.accountNumber = accountNumber;
         this.holderName = holderName;
         this.pin = pin;
         this.balance = initialBalance;
     }
 
+    public abstract String getAccountType();
+
+    private static boolean isValidPin(String pin) {
+        return pin != null && pin.matches("\\d{4}");
+    }
+
+    private static void validateInitialBalance(double amount) {
+        if (amount < 0 || Double.isNaN(amount) || Double.isInfinite(amount)) {
+            throw new IllegalArgumentException("Invalid initial balance.");
+        }
+    }
+
     @Override
     public String toString() {
-
         return getAccountType() + " Account Number: " + accountNumber
                 + ", Holder: " + holderName
-                + ", Balance: " + balance;
+                + ", Balance: " + String.format("R%.2f", balance);
     }
 
     public List<Transaction> getTransactions() {
@@ -50,20 +65,35 @@ public abstract class Account {
         return enteredPin != null && this.pin.equals(enteredPin);
     }
 
+    public void changePin(String currentPin, String newPin) {
+
+        if (!isPinCorrect(currentPin)) {
+            throw new IllegalArgumentException("Current PIN is incorrect.");
+        }
+
+        if (!isValidPin(newPin)) {
+            throw new IllegalArgumentException(
+                    "New PIN must contain exactly 4 digits.");
+        }
+
+        if (currentPin.equals(newPin)) {
+            throw new IllegalArgumentException(
+                    "New PIN cannot be the same as the current PIN.");
+        }
+
+        this.pin = newPin;
+    }
+
     public void deposit(double amount) {
 
-        if (amount <= 0) {
-            throw new IllegalArgumentException("Invalid deposit amount.");
-        }
+        validateAmount(amount);
 
         increaseBalance(amount, TransactionType.DEPOSIT);
     }
 
     public void withdraw(double amount) throws InsufficientFundsException {
 
-        if (amount <= 0) {
-            throw new IllegalArgumentException("Amount must be greater than zero.");
-        }
+        validateAmount(amount);
 
         if (amount > balance) {
             throw new InsufficientFundsException("Insufficient funds.");
@@ -77,16 +107,21 @@ public abstract class Account {
         balance -= amount;
 
         transactions.add(
-                new Transaction(TransactionType.WITHDRAWAL, amount, balance)
-        );
+                new Transaction(TransactionType.WITHDRAWAL, amount, balance));
     }
 
     protected void increaseBalance(double amount, TransactionType type) {
 
         balance += amount;
 
-        transactions.add(
-                new Transaction(type, amount, balance)
-        );
+        transactions.add(new Transaction(type, amount, balance));
+    }
+
+    protected void validateAmount(double amount) {
+
+        if (amount <= 0 || Double.isNaN(amount) || Double.isInfinite(amount)) {
+            throw new IllegalArgumentException(
+                    "Invalid amount. Amount must be a finite number greater than zero.");
+        }
     }
 }

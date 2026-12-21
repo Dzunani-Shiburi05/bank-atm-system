@@ -2,7 +2,7 @@ import java.util.ArrayList;
 
 public class Bank {
 
-    private ArrayList<Account> accounts = new ArrayList<>();
+    private final ArrayList<Account> accounts = new ArrayList<>();
 
     public void addAccount(Account account) {
 
@@ -16,9 +16,10 @@ public class Bank {
         accounts.add(account);
     }
 
-
     public Account findAccount(int accountNumber) {
+
         for (Account validAccount : accounts) {
+
             if (validAccount.getAccountNumber() == accountNumber) {
                 return validAccount;
             }
@@ -27,21 +28,14 @@ public class Bank {
         return null;
     }
 
-
     public Account login(int accountNumber, String pin) {
+
         Account foundAccount = findAccount(accountNumber);
 
-        if (foundAccount != null) {
-            if (foundAccount.isPinCorrect(pin)) {
-                return foundAccount;
-            }
+        if (foundAccount != null && foundAccount.isPinCorrect(pin)) {
+            return foundAccount;
         }
 
         return null;
     }
-
 }
-
-
-
-
