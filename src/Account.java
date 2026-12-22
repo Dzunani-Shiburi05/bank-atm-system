@@ -1,4 +1,3 @@
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -85,28 +84,35 @@ public abstract class Account {
         this.pin = newPin;
     }
 
-    // Original deposit method
+    // Normal deposit
     public void deposit(double amount) {
         deposit(amount, TransactionType.DEPOSIT);
     }
 
-    // Overloaded deposit method
+    // Overloaded deposit: only DEPOSIT or TRANSFER_IN make sense for money coming in
     public void deposit(double amount, TransactionType type) {
+
+        if (type != TransactionType.DEPOSIT
+                && type != TransactionType.TRANSFER_IN) {
+            throw new IllegalArgumentException(
+                    "Invalid transaction type for a deposit: " + type);
+        }
 
         validateAmount(amount);
 
         increaseBalance(amount, type);
     }
 
-    // Original withdrawal method
+    // Normal withdrawal
     public void withdraw(double amount) throws InsufficientFundsException {
         withdraw(amount, TransactionType.WITHDRAWAL);
     }
 
-    // Overloaded withdrawal method
+    // Overloaded withdrawal: only WITHDRAWAL or TRANSFER_OUT make sense for money going out
     public void withdraw(double amount, TransactionType type)
             throws InsufficientFundsException {
 
+        validateWithdrawalType(type);
         validateAmount(amount);
 
         if (amount > balance) {
@@ -116,28 +122,18 @@ public abstract class Account {
         reduceBalance(amount, type);
     }
 
-    // Original reduceBalance method
-    protected void reduceBalance(double amount) {
-        reduceBalance(amount, TransactionType.WITHDRAWAL);
-    }
-
-    // Overloaded reduceBalance method
     protected void reduceBalance(double amount, TransactionType type) {
 
         balance -= amount;
 
-        transactions.add(
-                new Transaction(type, amount, balance)
-        );
+        transactions.add(new Transaction(type, amount, balance));
     }
 
     protected void increaseBalance(double amount, TransactionType type) {
 
         balance += amount;
 
-        transactions.add(
-                new Transaction(type, amount, balance)
-        );
+        transactions.add(new Transaction(type, amount, balance));
     }
 
     protected void validateAmount(double amount) {
@@ -145,6 +141,15 @@ public abstract class Account {
         if (amount <= 0 || Double.isNaN(amount) || Double.isInfinite(amount)) {
             throw new IllegalArgumentException(
                     "Invalid amount. Amount must be a finite number greater than zero.");
+        }
+    }
+
+    protected void validateWithdrawalType(TransactionType type) {
+
+        if (type != TransactionType.WITHDRAWAL
+                && type != TransactionType.TRANSFER_OUT) {
+            throw new IllegalArgumentException(
+                    "Invalid transaction type for a withdrawal: " + type);
         }
     }
 }

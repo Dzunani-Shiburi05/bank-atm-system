@@ -1,4 +1,3 @@
-
 public class CurrentAccount extends Account {
 
     private final double overdraftLimit;
@@ -26,6 +25,7 @@ public class CurrentAccount extends Account {
     public void withdraw(double amount, TransactionType type)
             throws InsufficientFundsException {
 
+        validateWithdrawalType(type);
         validateAmount(amount);
 
         if (getBalance() - amount < -overdraftLimit) {
