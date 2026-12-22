@@ -1,3 +1,4 @@
+
 import java.util.ArrayList;
 
 public class Bank {
@@ -37,5 +38,30 @@ public class Bank {
         }
 
         return null;
+    }
+
+    // Transfer money between accounts
+    public void transfer(Account from, int toAccountNumber, double amount)
+            throws InsufficientFundsException {
+
+        if (from == null) {
+            throw new IllegalArgumentException("Source account cannot be null.");
+        }
+
+        Account to = findAccount(toAccountNumber);
+
+        if (to == null) {
+            throw new IllegalArgumentException("Destination account does not exist.");
+        }
+
+        if (from.getAccountNumber() == to.getAccountNumber()) {
+            throw new IllegalArgumentException("Cannot transfer to the same account.");
+        }
+
+        // Withdraw from the sending account first
+        from.withdraw(amount, TransactionType.TRANSFER_OUT);
+
+        // Deposit into the receiving account
+        to.deposit(amount, TransactionType.TRANSFER_IN);
     }
 }

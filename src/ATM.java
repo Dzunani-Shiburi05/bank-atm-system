@@ -1,3 +1,4 @@
+
 import java.util.Scanner;
 
 public class ATM {
@@ -65,7 +66,8 @@ public class ATM {
             System.out.println("3. Withdraw");
             System.out.println("4. Transaction History");
             System.out.println("5. Change PIN");
-            System.out.println("6. Exit");
+            System.out.println("6. Transfer");
+            System.out.println("7. Exit");
             System.out.print("Choose an option: ");
 
             try {
@@ -94,12 +96,16 @@ public class ATM {
                         break;
 
                     case 6:
+                        transfer(account);
+                        break;
+
+                    case 7:
                         running = false;
                         System.out.println("Thank you for using our ATM. Goodbye!");
                         break;
 
                     default:
-                        System.out.println("Invalid option. Please choose 1-6.");
+                        System.out.println("Invalid option. Please choose 1-7.");
                 }
 
             } catch (NumberFormatException e) {
@@ -140,6 +146,33 @@ public class ATM {
             System.out.println("Withdrawal successful!");
             System.out.println("New Balance: "
                     + String.format("R%.2f", account.getBalance()));
+
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+
+        } catch (InsufficientFundsException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
+    private void transfer(Account account) {
+
+        try {
+            int destinationAccount = Integer.parseInt(
+                    readText("Enter destination account number:"));
+
+            double amount = readAmount("Enter transfer amount:");
+
+            bank.transfer(account, destinationAccount, amount);
+
+            System.out.println("Transfer successful!");
+            System.out.println("Transferred: "
+                    + String.format("R%.2f", amount));
+            System.out.println("New Balance: "
+                    + String.format("R%.2f", account.getBalance()));
+
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid account number. Numbers only.");
 
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());

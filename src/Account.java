@@ -1,3 +1,4 @@
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -84,14 +85,27 @@ public abstract class Account {
         this.pin = newPin;
     }
 
+    // Original deposit method
     public void deposit(double amount) {
+        deposit(amount, TransactionType.DEPOSIT);
+    }
+
+    // Overloaded deposit method
+    public void deposit(double amount, TransactionType type) {
 
         validateAmount(amount);
 
-        increaseBalance(amount, TransactionType.DEPOSIT);
+        increaseBalance(amount, type);
     }
 
+    // Original withdrawal method
     public void withdraw(double amount) throws InsufficientFundsException {
+        withdraw(amount, TransactionType.WITHDRAWAL);
+    }
+
+    // Overloaded withdrawal method
+    public void withdraw(double amount, TransactionType type)
+            throws InsufficientFundsException {
 
         validateAmount(amount);
 
@@ -99,22 +113,31 @@ public abstract class Account {
             throw new InsufficientFundsException("Insufficient funds.");
         }
 
-        reduceBalance(amount);
+        reduceBalance(amount, type);
     }
 
+    // Original reduceBalance method
     protected void reduceBalance(double amount) {
+        reduceBalance(amount, TransactionType.WITHDRAWAL);
+    }
+
+    // Overloaded reduceBalance method
+    protected void reduceBalance(double amount, TransactionType type) {
 
         balance -= amount;
 
         transactions.add(
-                new Transaction(TransactionType.WITHDRAWAL, amount, balance));
+                new Transaction(type, amount, balance)
+        );
     }
 
     protected void increaseBalance(double amount, TransactionType type) {
 
         balance += amount;
 
-        transactions.add(new Transaction(type, amount, balance));
+        transactions.add(
+                new Transaction(type, amount, balance)
+        );
     }
 
     protected void validateAmount(double amount) {
